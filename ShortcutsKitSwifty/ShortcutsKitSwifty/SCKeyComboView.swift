@@ -140,10 +140,11 @@ extension SCKeyComboView {
             backgroundColor.setFill()
             borderColor.setStroke()
         }
-        NSBezierPath(roundedRect: dirtyRect, xRadius: cornerRadius, yRadius: cornerRadius).fill()
+        // Since the macOS 14 SDK views no longer clip to their bounds, so dirtyRect can be larger than the view.
+        NSBezierPath(roundedRect: bounds, xRadius: cornerRadius, yRadius: cornerRadius).fill()
 
         let borderWidth: CGFloat = 2.0
-        let rct = NSRect(x: borderWidth / 2, y: borderWidth / 2, width: dirtyRect.width - borderWidth, height: dirtyRect.height - borderWidth)
+        let rct = bounds.insetBy(dx: borderWidth / 2, dy: borderWidth / 2)
         let path = NSBezierPath(roundedRect: rct, xRadius: cornerRadius, yRadius: cornerRadius)
         path.lineWidth = borderWidth
         path.stroke()
